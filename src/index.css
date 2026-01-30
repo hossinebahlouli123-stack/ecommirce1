@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 99%;
+    --foreground: 150 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 10% 15%;
+
+    --primary: 142 70% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 4 85% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 140 20% 96%;
+    --muted-foreground: 150 10% 40%;
+
+    --accent: 45 100% 60%;
+    --accent-foreground: 150 10% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 140 15% 90%;
+    --input: 140 15% 90%;
+    --ring: 142 70% 45%;
+
+    --radius: 1rem;
+
+    /* Custom tokens */
+    --fresh-green: 142 70% 45%;
+    --fresh-green-light: 142 60% 92%;
+    --fresh-green-dark: 142 70% 35%;
+    
+    --cta-red: 4 85% 55%;
+    --cta-red-hover: 4 85% 48%;
+    
+    --kitchen-cream: 40 30% 97%;
+    --kitchen-warm: 30 30% 94%;
+    
+    --trust-blue: 210 70% 50%;
+    
+    --text-dark: 150 10% 15%;
+    --text-medium: 150 10% 35%;
+    --text-light: 150 10% 55%;
+
+    /* Gradients */
+    --gradient-fresh: linear-gradient(135deg, hsl(142 70% 45%), hsl(160 70% 40%));
+    --gradient-cta: linear-gradient(135deg, hsl(4 85% 55%), hsl(15 85% 50%));
+    --gradient-hero: linear-gradient(180deg, hsl(140 60% 96%) 0%, hsl(0 0% 100%) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(150 10% 15% / 0.1);
+    --shadow-cta: 0 8px 30px -6px hsl(4 85% 55% / 0.4);
+    --shadow-card: 0 4px 24px -8px hsl(150 10% 15% / 0.12);
+    --shadow-float: 0 20px 40px -12px hsl(150 10% 15% / 0.15);
+  }
+
+  .dark {
+    --background: 150 10% 10%;
+    --foreground: 0 0% 98%;
+
+    --card: 150 10% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 150 10% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 142 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 4 85% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 150 10% 18%;
+    --muted-foreground: 150 10% 65%;
+
+    --accent: 45 100% 55%;
+    --accent-foreground: 150 10% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 150 10% 20%;
+    --input: 150 10% 20%;
+    --ring: 142 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-cairo antialiased;
+  }
+}
+
+@layer components {
+  .btn-cta {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold text-white rounded-xl transition-all duration-300 transform hover:scale-105 active:scale-95;
+    background: var(--gradient-cta);
+    box-shadow: var(--shadow-cta);
+  }
+
+  .btn-cta:hover {
+    box-shadow: 0 12px 40px -8px hsl(4 85% 55% / 0.5);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-base font-semibold rounded-xl transition-all duration-300 border-2;
+    background: transparent;
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary));
+  }
+
+  .btn-secondary:hover {
+    background: hsl(var(--primary));
+    color: white;
+  }
+
+  .card-feature {
+    @apply p-6 rounded-2xl bg-card transition-all duration-300 hover:-translate-y-1;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-feature:hover {
+    box-shadow: var(--shadow-float);
+  }
+
+  .section-padding {
+    @apply py-16 md:py-24 px-4 md:px-8;
+  }
+
+  .text-gradient {
+    background: var(--gradient-fresh);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .badge-fresh {
+    @apply inline-flex items-center gap-1 px-3 py-1 text-sm font-semibold rounded-full;
+    background: hsl(var(--fresh-green-light));
+    color: hsl(var(--fresh-green-dark));
+  }
+
+  .badge-offer {
+    @apply inline-flex items-center gap-1 px-4 py-1.5 text-sm font-bold rounded-full text-white animate-pulse;
+    background: var(--gradient-cta);
+  }
+
+  .floating-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: var(--shadow-cta); }
+    50% { box-shadow: 0 12px 50px -8px hsl(4 85% 55% / 0.6); }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
